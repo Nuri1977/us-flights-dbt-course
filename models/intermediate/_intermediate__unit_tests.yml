@@ -1,0 +1,24 @@
+unit_tests:
+  - name: test_flights_get_their_aircraft_and_airports
+    description: "A known tail gets its aircraft; an unknown tail keeps the flight with empty aircraft columns."
+    model: int_flights_enriched
+    given:
+      - input: ref('stg_flights')
+        rows:
+          - {flight_number: 1, tail_number: N100AA, origin_airport: JFK, dest_airport: LAX}
+          - {flight_number: 2, tail_number: N999ZZ, origin_airport: LAX, dest_airport: JFK}
+      - input: ref('stg_aircraft_registry')
+        rows:
+          - {tail_number: N100AA, aircraft_model_code: M1, year_built: 2015}
+      - input: ref('stg_aircraft_models')
+        rows:
+          - {aircraft_model_code: M1, manufacturer: BOEING, model_name: 737-800, seat_count: 189}
+      - input: ref('stg_airports')
+        rows:
+          - {iata_code: JFK, airport_name: John F Kennedy International Airport}
+          - {iata_code: LAX, airport_name: Los Angeles International Airport}
+          - {iata_code: null, airport_name: A small airfield}
+    expect:
+      rows:
+        - {flight_number: 1, aircraft_manufacturer: BOEING, aircraft_seats: 189, origin_airport_name: John F Kennedy International Airport}
+        - {flight_number: 2, aircraft_manufacturer: null, aircraft_seats: null, origin_airport_name: Los Angeles International Airport}
