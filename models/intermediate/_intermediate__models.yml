@@ -1,0 +1,12 @@
+models:
+  - name: int_flights_enriched
+    description: '{{ doc("int_flights_enriched") }}'
+    columns:
+      - name: aircraft_manufacturer
+        description: Manufacturer from the FAA register; empty when the tail is unknown
+      - name: aircraft_seats
+        description: Number of seats for the aircraft model
+      - name: origin_airport_name
+        description: Name of the origin airport in OurAirports
+      - name: dest_airport_name
+        description: Name of the destination airport in OurAirports

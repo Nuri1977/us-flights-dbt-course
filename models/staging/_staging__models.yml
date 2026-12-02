@@ -1,5 +1,6 @@
 models:
   - name: stg_flights
+    description: One row per flight leg from BTS, with clean names and times as minutes after midnight
     columns:
       - name: flight_date
         data_tests:
