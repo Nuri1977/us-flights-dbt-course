@@ -1,0 +1,59 @@
+models:
+  - name: stg_flights
+    columns:
+      - name: flight_date
+        data_tests:
+          - not_null
+      - name: carrier_code
+        data_tests:
+          - not_null
+      - name: cancellation_code
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['A', 'B', 'C', 'D']
+      - name: origin_airport
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_airports')
+                field: iata_code
+              config:
+                severity: warn
+                store_failures: true
+                alias: flights_with_unknown_airport
+      - name: tail_number
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_aircraft_registry')
+                field: tail_number
+              config:
+                severity: warn
+                store_failures: true
+                alias: flights_with_unknown_tail
+
+  - name: stg_airports
+    columns:
+      - name: airport_id
+        data_tests:
+          - unique
+          - not_null
+      - name: iata_code
+        data_tests:
+          - unique
+
+  - name: stg_aircraft_registry
+    columns:
+      - name: tail_number
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_aircraft_models
+    columns:
+      - name: aircraft_model_code
+        data_tests:
+          - unique
+          - not_null
