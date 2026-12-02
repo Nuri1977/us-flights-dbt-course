@@ -1,0 +1,51 @@
+airport_code,station_id,station_name
+ATL,USW00013874,Atlanta Hartsfield-Jackson Int
+DEN,USW00003017,Denver Intl Ap
+DFW,USW00003927,Dal-Ftw Wscmo Ap
+ORD,USW00094846,Chicago Ohare Intl Ap
+LAS,USW00023169,Mccarran Intl Ap
+CLT,USW00013881,Charlotte Douglas Ap
+LAX,USW00023174,Los Angeles Intl Ap
+PHX,USW00023183,Phoenix Ap
+LGA,USW00014732,Laguardia Ap
+MCO,USW00012815,Orlando Intl Ap
+SEA,USW00024233,Seattle Tacoma Ap
+DCA,USW00013743,Washington Reagan Natl Ap
+EWR,USW00014734,Newark Liberty Intl Ap
+JFK,USW00094789,Jfk Intl Ap
+BOS,USW00014739,Boston
+SFO,USW00023234,San Francisco Intl Ap
+DTW,USW00094847,Detroit Metro Ap
+MSP,USW00014922,Minneapolis-St Paul Intl Ap
+IAH,USW00012960,Houston Intercontinental Ap
+SLC,USW00024127,Salt Lake City Intl Ap
+MIA,USW00012839,Miami Intl Ap
+FLL,USW00012849,Ft Lauderdale Intl Ap
+BNA,USW00013897,Nashville Intl Ap
+AUS,USW00013904,Austin Bergstrom Intl Ap
+BWI,USW00093721,Baltimore-Washington Intl Ap
+SAN,USW00023188,San Diego Intl Ap
+PHL,USW00013739,Phila Intl Ap
+TPA,USW00012842,Tampa Intl Ap
+MDW,USW00014819,Chicago Midway Ap
+DAL,USW00013960,Dallas Faa Ap
+HNL,USW00022521,Honolulu Intl Ap
+STL,USW00013994,St Louis Lambert Intl Ap
+PDX,USW00024229,Portland Intl Ap
+RDU,USW00013722,Raleigh Ap
+SJC,USW00023293,San Jose
+HOU,USW00012918,Houston William P Hobby Ap
+SMF,USW00093225,Sacramento Metro Ap
+MSY,USW00012916,New Orleans Ap
+OAK,USW00023230,Oakland Intl Ap
+SNA,USW00093184,Santa Ana John Wayne Ap
+IAD,USW00093738,Washington Dulles Intl Ap
+MCI,USW00003947,Kansas City Intl Ap
+IND,USW00093819,Indianapolis
+PIT,USW00094823,Pittsburgh Asos
+RSW,USW00012894,Ft Myers Sw Florida Rgnl Ap
+CMH,USW00014821,John Glenn Intl Ap
+CLE,USW00014820,Cleveland
+CVG,USW00093814,Cincinnati/Northern Kentucky I
+SAT,USW00012921,San Antonio Intl Ap
+SJU,RQW00011641,San Juan L M Marin Intl Ap
