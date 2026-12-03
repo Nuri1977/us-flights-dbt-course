@@ -33,12 +33,12 @@ renamed as (
 
         -- times: hhmm text to minutes after midnight (2400 = 1440, the end of the day)
         "DepTimeBlk" as sched_dep_hour_block,
-        cast(left("CRSDepTime", 2) as integer) * 60 + cast(right("CRSDepTime", 2) as integer) as sched_dep_minutes,
-        cast(left("DepTime", 2) as integer) * 60 + cast(right("DepTime", 2) as integer) as dep_minutes,
-        cast(left("WheelsOff", 2) as integer) * 60 + cast(right("WheelsOff", 2) as integer) as wheels_off_minutes,
-        cast(left("WheelsOn", 2) as integer) * 60 + cast(right("WheelsOn", 2) as integer) as wheels_on_minutes,
-        cast(left("CRSArrTime", 2) as integer) * 60 + cast(right("CRSArrTime", 2) as integer) as sched_arr_minutes,
-        cast(left("ArrTime", 2) as integer) * 60 + cast(right("ArrTime", 2) as integer) as arr_minutes,
+        {{ hhmm_to_minutes('CRSDepTime') }} as sched_dep_minutes,
+        {{ hhmm_to_minutes('DepTime') }} as dep_minutes,
+        {{ hhmm_to_minutes('WheelsOff') }} as wheels_off_minutes,
+        {{ hhmm_to_minutes('WheelsOn') }} as wheels_on_minutes,
+        {{ hhmm_to_minutes('CRSArrTime') }} as sched_arr_minutes,
+        {{ hhmm_to_minutes('ArrTime') }} as arr_minutes,
 
         -- delays and durations in minutes
         "DepDelay" as dep_delay_min,
@@ -50,11 +50,7 @@ renamed as (
         "AirTime" as air_time_min,
 
         -- delay causes, filled only when 15+ minutes late
-        "CarrierDelay" as carrier_delay_min,
-        "WeatherDelay" as weather_delay_min,
-        "NASDelay" as nas_delay_min,
-        "SecurityDelay" as security_delay_min,
-        "LateAircraftDelay" as late_aircraft_delay_min,
+        {{ delay_cause_columns() }}
 
         -- outcome flags
         "Cancelled" = 1 as is_cancelled,
