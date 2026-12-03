@@ -2,7 +2,7 @@
 
 with source as (
 
-    select * from raw.airports
+    select * from {{ source('raw', 'airports') }}
 
 ),
 

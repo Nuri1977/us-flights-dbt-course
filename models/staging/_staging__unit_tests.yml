@@ -1,0 +1,15 @@
+unit_tests:
+  - name: test_hhmm_times_become_minutes
+    description: "0945 is 585 minutes, 2400 is the end of the day (1440), and a cancelled flight has no departure time."
+    model: stg_flights
+    given:
+      - input: source('raw', 'flights')
+        rows:
+          - {Flight_Number_Reporting_Airline: 1, CRSDepTime: '0940', DepTime: '0945', Cancelled: 0}
+          - {Flight_Number_Reporting_Airline: 2, CRSDepTime: '2355', DepTime: '2400', Cancelled: 0}
+          - {Flight_Number_Reporting_Airline: 3, CRSDepTime: '0700', DepTime: null, Cancelled: 1}
+    expect:
+      rows:
+        - {flight_number: 1, sched_dep_minutes: 580, dep_minutes: 585, is_cancelled: false}
+        - {flight_number: 2, sched_dep_minutes: 1435, dep_minutes: 1440, is_cancelled: false}
+        - {flight_number: 3, sched_dep_minutes: 420, dep_minutes: null, is_cancelled: true}

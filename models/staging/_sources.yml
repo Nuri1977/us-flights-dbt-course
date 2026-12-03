@@ -1,0 +1,42 @@
+sources:
+  - name: raw
+    description: The tables our Lesson 6 scripts loaded, exactly as the publishers released them
+    schema: raw
+    tables:
+      - name: flights
+        description: BTS on-time performance, one row per flight leg, January 2023 to November 2024
+        config:
+          loaded_at_field: cast("FlightDate" as timestamp)
+          freshness:
+            warn_after: {count: 35, period: day}
+
+      - name: aircraft_registry
+        description: FAA register of US civil aircraft, one row per aircraft
+        config:
+          loaded_at_field: cast(release_date as timestamp)
+          freshness:
+            warn_after: {count: 8, period: day}
+            error_after: {count: 15, period: day}
+
+      - name: aircraft_models
+        description: FAA aircraft reference file, one row per make and model
+
+      - name: aircraft_engines
+        description: FAA engine reference file, one row per engine model
+
+      - name: airports
+        description: OurAirports, every airport and airfield in the world
+        columns:
+          - name: id
+            data_tests:
+              - unique
+              - not_null
+
+      - name: countries
+        description: OurAirports country codes and names
+
+      - name: regions
+        description: OurAirports regions, like US-FL for Florida
+
+      - name: weather_daily
+        description: NOAA GHCN daily observations for our airport stations, one row per station, day and element
