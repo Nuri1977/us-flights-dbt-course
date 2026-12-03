@@ -3,6 +3,8 @@
 {{
     config(
         materialized='incremental',
+        incremental_strategy='merge',
+        event_time='flight_date',
         unique_key=['flight_date', 'carrier_code', 'flight_number', 'origin_airport'],
         on_schema_change='append_new_columns'
     )
