@@ -1,0 +1,30 @@
+exposures:
+  - name: on_time_dashboard
+    label: On-time performance
+    type: dashboard
+    maturity: medium
+    description: >
+      Daily on-time performance by airline and airport: the share of flights
+      15 minutes late or more, cancellations by reason, and the worst routes.
+    depends_on:
+      - ref('int_flights_enriched')
+      - ref('carriers')
+      - ref('cancellation_codes')
+    owner:
+      name: Dev Forge
+      email: devforge@users.noreply.github.com
+
+  - name: weather_delay_notebook
+    label: Does weather delay flights?
+    type: notebook
+    maturity: low
+    description: >
+      An exploration in a Studio notebook: departure delays against rain,
+      snow and wind at the origin airport.
+    depends_on:
+      - ref('stg_flights')
+      - ref('airport_stations')
+      - source('raw', 'weather_daily')
+    owner:
+      name: Dev Forge
+      email: devforge@users.noreply.github.com
