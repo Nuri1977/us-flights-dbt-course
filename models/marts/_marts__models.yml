@@ -1,0 +1,31 @@
+models:
+  - name: dim_date
+    description: One row per day of 2023 and 2024, with weekends and federal holidays
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+
+  - name: dim_airports
+    description: One row per airport in our flights, with its NOAA weather station
+    columns:
+      - name: airport_code
+        data_tests: [unique, not_null]
+
+  - name: dim_carriers
+    description: One row per airline in the BTS data
+    columns:
+      - name: carrier_code
+        data_tests: [unique, not_null]
+
+  - name: fct_flights
+    description: One row per flight leg, with the keys to every dimension and the weather at departure
+    columns:
+      - name: carrier_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_carriers')
+                field: carrier_code
+
+  - name: agg_carrier_monthly_otp
+    description: One row per airline and month, with the share of flights on time

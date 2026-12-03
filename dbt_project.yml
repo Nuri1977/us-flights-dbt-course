@@ -26,6 +26,7 @@ models:
       +group: operations
     marts:
       +materialized: table
+      +group: operations
 
 seeds:
   us_flights:

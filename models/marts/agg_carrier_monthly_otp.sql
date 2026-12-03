@@ -1,0 +1,26 @@
+-- one row per airline and month: the share on time, the share cancelled and the average delay
+
+with flights as (
+
+    select * from {{ ref('fct_flights') }}
+
+),
+
+carriers as (
+
+    select * from {{ ref('dim_carriers') }}
+
+)
+
+select
+    carriers.carrier_name,
+    date_trunc('month', flights.flight_date) as flight_month,
+    count(*) as flights,
+    round(100.0 * avg(case when flights.delay_bucket = 'on time' then 1 else 0 end), 1) as pct_on_time,
+    round(100.0 * avg(case when flights.is_cancelled then 1 else 0 end), 2) as pct_cancelled,
+    round(avg(flights.arr_delay_min), 1) as avg_arr_delay_min
+
+from flights
+inner join carriers
+    on flights.carrier_code = carriers.carrier_code
+group by carriers.carrier_name, date_trunc('month', flights.flight_date)
