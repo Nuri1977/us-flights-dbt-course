@@ -1,0 +1,12 @@
+functions:
+  - name: minutes_bucket
+    description: Part of the day for a time in minutes after midnight
+    config:
+      enabled: "{{ target.type == 'postgres' }}"
+      volatility: deterministic
+    arguments:
+      - name: minutes
+        data_type: integer
+        description: Minutes after midnight, from 0 to 1440
+    returns:
+      data_type: text
