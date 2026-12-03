@@ -1,0 +1,15 @@
+groups:
+  - name: staging
+    description: Clean copies of the raw tables, one model per source table
+    owner:
+      name: Data engineering
+
+  - name: operations
+    description: Flights with their aircraft and airports, and the airline, cancellation and holiday seeds
+    owner:
+      name: Flight operations
+
+  - name: weather
+    description: Weather stations and observations for our airports
+    owner:
+      name: Weather analytics

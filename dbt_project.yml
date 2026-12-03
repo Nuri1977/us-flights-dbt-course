@@ -20,7 +20,15 @@ models:
   us_flights:
     staging:
       +materialized: view
+      +group: staging
     intermediate:
       +materialized: view
+      +group: operations
     marts:
       +materialized: table
+
+seeds:
+  us_flights:
+    +group: operations
+    airport_stations:
+      +group: weather
