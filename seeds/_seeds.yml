@@ -1,0 +1,36 @@
+seeds:
+  - name: carriers
+    description: One row per airline in the BTS flight data, by its two letter code
+    config:
+      column_types:
+        carrier_code: varchar
+        carrier_name: varchar
+        is_regional: boolean
+    columns:
+      - name: carrier_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: cancellation_codes
+    description: The four reasons BTS gives for a cancelled flight
+    columns:
+      - name: cancellation_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: us_holidays
+    description: US federal holidays in 2023 and 2024, on the day they were observed
+    config:
+      column_types:
+        holiday_date: date
+        holiday_name: varchar
+    columns:
+      - name: holiday_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: airport_stations
+    description: The NOAA weather station for 50 airports in our weather data, from Lesson 6
