@@ -1,8 +1,21 @@
 -- one row per flight leg: the measures, the keys to every dimension, and the weather at departure
 
+{{
+    config(
+        materialized='incremental',
+        unique_key=['flight_date', 'carrier_code', 'flight_number', 'origin_airport'],
+        on_schema_change='append_new_columns'
+    )
+}}
+
 with flights as (
 
     select * from {{ ref('int_flights_enriched') }}
+
+    {% if is_incremental() %}
+    -- only the last three days already loaded, and everything after them
+    where flight_date >= (select max(flight_date) - interval '3 days' from {{ this }})
+    {% endif %}
 
 ),
 
@@ -29,6 +42,7 @@ select
     flights.cancellation_code,
     flights.is_diverted,
     flights.is_arr_delayed_15,
+    flights.dep_delay_min - flights.arr_delay_min as minutes_made_up,
     flights.carrier_delay_min,
     flights.weather_delay_min,
     flights.nas_delay_min,
