@@ -32,3 +32,11 @@ seeds:
     +group: operations
     airport_stations:
       +group: weather
+
+flags:
+  require_corrected_analysis_fqns: true
+
+analyses:
+  us_flights:
+    +group: weather
+    +tags: [weather]

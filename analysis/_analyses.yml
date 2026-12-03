@@ -1,0 +1,8 @@
+analyses:
+  - name: rain_vs_delay
+    description: Departures from our 50 airports, grouped by how much rain fell at the airport that day
+    columns:
+      - name: rain_band
+        description: Dry, light, moderate or heavy, from the NOAA daily precipitation
+      - name: pct_delayed_15
+        description: Share of departures that left 15 minutes late or more
