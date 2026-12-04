@@ -7,7 +7,7 @@ exposures:
       Daily on-time performance by airline and airport: the share of flights
       15 minutes late or more, cancellations by reason, and the worst routes.
     depends_on:
-      - ref('int_flights_enriched')
+      - ref('fct_flights')
       - ref('carriers')
       - ref('cancellation_codes')
     owner:
