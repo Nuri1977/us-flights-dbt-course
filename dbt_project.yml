@@ -44,3 +44,6 @@ analyses:
   us_flights:
     +group: weather
     +tags: [weather]
+
+on-run-end:
+  - "{{ grant_select_to_reporting() }}"

@@ -1,5 +1,7 @@
 -- one row per day of 2023 and 2024, with the federal holidays
 
+{{ config(post_hook="create index if not exists dim_date_day_idx on {{ this }} (date_day)") }}
+
 with recursive spine as (
 
     select cast('2023-01-01' as date) as date_day
