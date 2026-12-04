@@ -27,6 +27,9 @@ models:
     marts:
       +materialized: table
       +group: operations
+      +persist_docs:
+        relation: "{{ env_var('DBT_PERSIST_DOCS', 'False') | as_bool }}"
+        columns: "{{ env_var('DBT_PERSIST_DOCS', 'False') | as_bool }}"
 
 seeds:
   us_flights:

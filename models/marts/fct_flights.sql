@@ -15,8 +15,8 @@ with flights as (
     select * from {{ ref('int_flights_enriched') }}
 
     {% if is_incremental() %}
-    -- only the last three days already loaded, and everything after them
-    where flight_date >= (select max(flight_date) - interval '3 days' from {{ this }})
+    -- only the last few days already loaded (3 unless the environment says otherwise), and everything after them
+    where flight_date >= (select max(flight_date) - interval '{{ env_var('DBT_FLIGHTS_LOOKBACK_DAYS', '3') }} days' from {{ this }})
     {% endif %}
 
 ),

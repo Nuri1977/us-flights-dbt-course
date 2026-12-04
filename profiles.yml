@@ -3,16 +3,15 @@ us_flights:
   outputs:
     dev:
       type: duckdb
-      path: >-
-        /home/learner/rosetta-dbt-studio-projects/us_flights/us_flights_dev.duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'us_flights_dev.duckdb') }}"
       schema: main
-      threads: 4
+      threads: "{{ env_var('DBT_THREADS', '4') | as_number }}"
     prod:
       type: postgres
       host: localhost
       port: 5432
       user: dbt_user
-      password: "{{ env_var('DBT_PG_PASSWORD') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_PG_PASSWORD') }}"
       dbname: us_flights
       schema: analytics
-      threads: 4
+      threads: "{{ env_var('DBT_THREADS', '4') | as_number }}"
