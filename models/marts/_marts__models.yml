@@ -19,21 +19,85 @@ models:
 
   - name: fct_flights
     description: One row per flight leg, with the keys to every dimension and the weather at departure
+    config:
+      contract:
+        enforced: true
     columns:
       - name: flight_key
+        data_type: varchar
+        constraints:
+          - type: not_null
         data_tests: [unique, not_null]
-      - name: aircraft_age_years
-        data_tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                max_value: 60
+      - name: flight_date
+        data_type: date
+        constraints:
+          - type: not_null
       - name: carrier_code
+        data_type: varchar
+        constraints:
+          - type: not_null
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_carriers')
                 field: carrier_code
+      - name: origin_airport
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: dest_airport
+        data_type: varchar
+        constraints:
+          - type: not_null
+      - name: tail_number
+        data_type: varchar
+      - name: flight_number
+        data_type: bigint
+      - name: distance_miles
+        data_type: double
+      - name: dep_delay_min
+        data_type: double
+      - name: arr_delay_min
+        data_type: double
+      - name: is_cancelled
+        data_type: boolean
+      - name: cancellation_code
+        data_type: varchar
+      - name: is_diverted
+        data_type: boolean
+      - name: is_arr_delayed_15
+        data_type: boolean
+      - name: minutes_made_up
+        data_type: double
+      - name: carrier_delay_min
+        data_type: double
+      - name: weather_delay_min
+        data_type: double
+      - name: nas_delay_min
+        data_type: double
+      - name: security_delay_min
+        data_type: double
+      - name: late_aircraft_delay_min
+        data_type: double
+      - name: delay_bucket
+        data_type: varchar
+      - name: aircraft_seats
+        data_type: integer
+      - name: aircraft_age_years
+        data_type: bigint
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 60
+      - name: origin_rain_mm
+        data_type: double
+      - name: origin_snow_mm
+        data_type: integer
+      - name: origin_max_temp_c
+        data_type: double
+      - name: origin_avg_wind_ms
+        data_type: double
 
   - name: agg_carrier_monthly_otp
     description: One row per airline and month, with the share of flights on time
