@@ -1,0 +1,13 @@
+saved_queries:
+  - name: monthly_on_time_by_region
+    description: Flights and the on-time rate per month, by the origin airport's region
+    label: Monthly on-time by region
+    query_params:
+      metrics:
+        - flights
+        - on_time_rate
+      group_by:
+        - TimeDimension('metric_time', 'month')
+        - Dimension('airport__region_code')
+      where:
+        - "{{ Dimension('airport__region_code') }} in ('US-CA', 'US-TX', 'US-FL')"
