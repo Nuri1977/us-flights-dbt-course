@@ -1,8 +1,11 @@
 models:
   - name: dim_date
     description: One row per day of 2023 and 2024, with weekends and federal holidays
+    time_spine:
+      standard_granularity_column: date_day
     columns:
       - name: date_day
+        granularity: day
         data_tests: [unique, not_null]
 
   - name: dim_airports
