@@ -10,9 +10,20 @@ models:
 
   - name: dim_airports
     description: One row per airport in our flights, with its NOAA weather station
+    semantic_model:
+      enabled: true
     columns:
       - name: airport_code
+        entity:
+          type: primary
+          name: airport
         data_tests: [unique, not_null]
+      - name: city
+        dimension:
+          type: categorical
+      - name: region_code
+        dimension:
+          type: categorical
 
   - name: dim_carriers
     description: One row per airline in the BTS data
@@ -52,18 +63,30 @@ models:
     config:
       contract:
         enforced: true
+    semantic_model:
+      enabled: true
+    agg_time_dimension: flight_date
     columns:
       - name: flight_key
         data_type: varchar
+        entity:
+          type: primary
+          name: flight
         constraints:
           - type: not_null
         data_tests: [unique, not_null]
       - name: flight_date
         data_type: date
+        granularity: day
+        dimension:
+          type: time
         constraints:
           - type: not_null
       - name: carrier_code
         data_type: varchar
+        entity:
+          type: foreign
+          name: carrier
         constraints:
           - type: not_null
         data_tests:
@@ -73,6 +96,9 @@ models:
                 field: carrier_code
       - name: origin_airport
         data_type: varchar
+        entity:
+          type: foreign
+          name: airport
         constraints:
           - type: not_null
       - name: dest_airport
@@ -91,6 +117,8 @@ models:
         data_type: double
       - name: is_cancelled
         data_type: boolean
+        dimension:
+          type: categorical
       - name: cancellation_code
         data_type: varchar
       - name: is_diverted
@@ -111,6 +139,8 @@ models:
         data_type: double
       - name: delay_bucket
         data_type: varchar
+        dimension:
+          type: categorical
       - name: aircraft_seats
         data_type: integer
       - name: aircraft_age_years
@@ -128,6 +158,21 @@ models:
         data_type: double
       - name: origin_avg_wind_ms
         data_type: double
+
+    metrics:
+      - name: flights
+        description: Number of flight legs
+        type: simple
+        agg: count
+        expr: flight_key
+      - name: cancelled_flights
+        type: simple
+        agg: sum
+        expr: case when is_cancelled then 1 else 0 end
+      - name: avg_arrival_delay
+        type: simple
+        agg: average
+        expr: arr_delay_min
 
   - name: agg_carrier_monthly_otp
     description: One row per airline and month, with the share of flights on time
