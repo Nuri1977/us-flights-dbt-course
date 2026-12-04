@@ -1,0 +1,7 @@
+vars:
+  # the days our date dimension covers; the end date is not included
+  calendar_start: '2023-01-01'
+  calendar_end: '2025-01-01'
+
+  # a flight is on time when it arrives less than this many minutes late
+  on_time_threshold_min: 15

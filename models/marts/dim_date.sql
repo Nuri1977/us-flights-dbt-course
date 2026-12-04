@@ -1,14 +1,14 @@
--- one row per day of 2023 and 2024, with the federal holidays
+-- one row per day of the calendar in vars.yml, with the federal holidays
 
 {{ config(post_hook="create index if not exists dim_date_day_idx on {{ this }} (date_day)") }}
 
 with spine as (
 
-    -- every day from the first of January 2023 up to, not including, 2025
+    -- every day from calendar_start up to, not including, calendar_end (vars.yml)
     {{ dbt_utils.date_spine(
         datepart="day",
-        start_date="cast('2023-01-01' as date)",
-        end_date="cast('2025-01-01' as date)"
+        start_date="cast('" ~ var('calendar_start') ~ "' as date)",
+        end_date="cast('" ~ var('calendar_end') ~ "' as date)"
     ) }}
 
 ),
