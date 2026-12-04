@@ -1,0 +1,54 @@
+# Publish the dbt docs site to GitHub Pages on every push to main.
+# The site is built from empty tables: models, columns, tests and lineage, no data.
+name: Docs site
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install dbt-core==1.12.7 dbt-duckdb==1.11.1
+
+      - name: Create the raw tables, empty
+        run: python -c "import duckdb; duckdb.connect('us_flights_dev.duckdb').execute(open('ci/raw_tables.sql').read())"
+
+      - name: Install packages
+        run: dbt deps
+
+      - name: Build and generate the docs
+        run: |
+          dbt build --target ci --empty
+          dbt docs generate --target ci --static
+          mkdir site
+          cp target/static_index.html site/index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
