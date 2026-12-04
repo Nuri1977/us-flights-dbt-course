@@ -1,0 +1,19 @@
+selectors:
+  - name: nightly
+    description: Every model, except the microbatch route model with its own schedule
+    definition:
+      union:
+        - method: fqn
+          value: "*"
+        - exclude:
+            - method: fqn
+              value: agg_route_daily
+
+  - name: marts_tables
+    description: The marts built as tables, so not the incremental fact table
+    definition:
+      intersection:
+        - method: path
+          value: models/marts
+        - method: config.materialized
+          value: table
