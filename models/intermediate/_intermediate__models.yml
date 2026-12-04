@@ -1,6 +1,8 @@
 models:
   - name: int_flights_enriched
     description: '{{ doc("int_flights_enriched") }}'
+    config:
+      event_time: flight_date
     columns:
       - name: aircraft_manufacturer
         description: Manufacturer from the FAA register; empty when the tail is unknown
