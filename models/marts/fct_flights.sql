@@ -28,6 +28,14 @@ weather as (
 )
 
 select
+    -- one column that identifies the flight leg, built from the four that make it unique
+    {{ dbt_utils.generate_surrogate_key([
+        'flights.flight_date',
+        'flights.carrier_code',
+        'flights.flight_number',
+        'flights.origin_airport'
+    ]) }} as flight_key,
+
     -- keys to the dimensions
     flights.flight_date,
     flights.carrier_code,

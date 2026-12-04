@@ -20,6 +20,14 @@ models:
   - name: fct_flights
     description: One row per flight leg, with the keys to every dimension and the weather at departure
     columns:
+      - name: flight_key
+        data_tests: [unique, not_null]
+      - name: aircraft_age_years
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 60
       - name: carrier_code
         data_tests:
           - relationships:
@@ -29,3 +37,10 @@ models:
 
   - name: agg_carrier_monthly_otp
     description: One row per airline and month, with the share of flights on time
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [carrier_name, flight_month]
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "pct_on_time between 0 and 100"
