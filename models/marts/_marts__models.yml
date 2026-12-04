@@ -173,6 +173,27 @@ models:
         type: simple
         agg: average
         expr: arr_delay_min
+      - name: on_time_flights
+        type: simple
+        agg: sum
+        expr: case when not is_cancelled and not is_diverted and arr_delay_min < 15 then 1 else 0 end
+      - name: on_time_rate
+        description: Share of flights that arrived less than 15 minutes late
+        type: ratio
+        numerator: on_time_flights
+        denominator: flights
+      - name: flights_mtd
+        type: cumulative
+        input_metric: flights
+        grain_to_date: month
+      - name: flights_vs_last_year
+        type: derived
+        expr: flights - flights_last_year
+        input_metrics:
+          - name: flights
+          - name: flights
+            alias: flights_last_year
+            offset_window: 1 year
 
   - name: agg_carrier_monthly_otp
     description: One row per airline and month, with the share of flights on time
