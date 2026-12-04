@@ -8,7 +8,7 @@ with flights as (
 
 carriers as (
 
-    select * from {{ ref('dim_carriers') }}
+    select * from {{ ref('dim_carriers', v=2) }}
 
 )
 

@@ -13,9 +13,36 @@ models:
 
   - name: dim_carriers
     description: One row per airline in the BTS data
+    latest_version: 1
+    config:
+      contract:
+        enforced: true
     columns:
       - name: carrier_code
+        data_type: varchar
+        constraints:
+          - type: not_null
         data_tests: [unique, not_null]
+      - name: carrier_name
+        data_type: varchar
+      - name: is_regional
+        data_type: boolean
+      - name: carrier_type
+        data_type: varchar
+        description: regional or mainline
+    versions:
+      - v: 1
+        defined_in: dim_carriers
+        deprecation_date: 2027-06-30
+        config:
+          alias: dim_carriers
+        columns:
+          - include: all
+            exclude: [carrier_type]
+      - v: 2
+        columns:
+          - include: all
+            exclude: [is_regional]
 
   - name: fct_flights
     description: One row per flight leg, with the keys to every dimension and the weather at departure
