@@ -1,0 +1,32 @@
+# Build the whole project on every push to main and every pull request:
+# empty raw tables, then every model, test and unit test, with no data.
+name: dbt CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DBT_PROFILES_DIR: .
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dbt
+        run: pip install dbt-core==1.12.7 dbt-duckdb==1.11.1
+
+      - name: Create the raw tables, empty
+        run: python -c "import duckdb; duckdb.connect('us_flights_dev.duckdb').execute(open('ci/raw_tables.sql').read())"
+
+      - name: Install packages
+        run: dbt deps
+
+      - name: Build on the ci target
+        run: dbt build --target ci --empty
