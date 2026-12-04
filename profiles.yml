@@ -6,6 +6,11 @@ us_flights:
       path: "{{ env_var('DBT_DUCKDB_PATH', 'us_flights_dev.duckdb') }}"
       schema: main
       threads: "{{ env_var('DBT_THREADS', '4') | as_number }}"
+    ci:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'us_flights_dev.duckdb') }}"
+      schema: ci
+      threads: "{{ env_var('DBT_THREADS', '4') | as_number }}"
     prod:
       type: postgres
       host: localhost

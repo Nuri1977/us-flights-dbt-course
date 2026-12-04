@@ -37,6 +37,8 @@ models:
 
   - name: agg_carrier_monthly_otp
     description: One row per airline and month, with the share of flights on time
+    config:
+      alias: carrier_on_time_monthly
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
