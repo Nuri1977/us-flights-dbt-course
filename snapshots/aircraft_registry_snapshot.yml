@@ -1,0 +1,18 @@
+snapshots:
+  - name: aircraft_registry_snapshot
+    description: Every version of every aircraft in the FAA register, one row per change
+    relation: ref('stg_aircraft_registry')
+    config:
+      unique_key: tail_number
+      strategy: check
+      updated_at: release_date
+      check_cols:
+        - registrant_type_code
+        - status_code
+        - aircraft_model_code
+        - engine_model_code
+        - year_built
+      hard_deletes: invalidate
+    columns:
+      - name: tail_number
+        data_tests: [not_null]
