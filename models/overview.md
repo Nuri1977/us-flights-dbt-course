@@ -2,8 +2,8 @@
 
 # US Flights with dbt
 
-Every US domestic flight from January 2023 to November 2024, from the
-Bureau of Transportation Statistics, joined with airports and aircraft.
+Every US domestic flight from January 2023 to December 2024, from the
+Bureau of Transportation Statistics, joined with airports, aircraft and weather.
 
 DuckDB for development, Postgres for production.
 
